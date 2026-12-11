@@ -736,7 +736,13 @@ footer {
 .bib pre {
   margin: 0; font-family: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
   font-size: 14px; line-height: 1.8; color: var(--ink-2);
-  white-space: pre-wrap; overflow-wrap: anywhere;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.bib-line { display: block; white-space: pre-wrap; }
+.bib-field {
+  /* Align wrapped text with the value, while preserving source whitespace for Copy. */
+  padding-left: 15ch;
+  text-indent: -15ch;
 }
 .bib pre .k { color: var(--mint-700); font-weight: 700; }
 .copy-btn {
@@ -1224,12 +1230,12 @@ html.js .reveal.in { opacity: 1; transform: none; }
           <h2 class="bib-title" id="bibHeading">BibTex</h2>
           <button class="copy-btn" id="copyBib" type="button" aria-label="Copy BibTeX citation" aria-live="polite">Copy</button>
         </div>
-<pre id="bibText"><span class="k">@inproceedings</span>{sun2027microdynamic,
-  title     = {Micro-Dynamic Diffusion: Learning 4D Micro-Expression Dynamics via One-Step Conditional Denoising},
-  author    = {Sun, Jialiang and Wei, Jinsheng and Chen, Haoyu and Li, Yante and Wei, Mengting and Lu, Guanming and Zhao, Guoying},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
-}</pre>
+<pre id="bibText"><span class="bib-line"><span class="k">@inproceedings</span>{sun2027microdynamic,</span>
+<span class="bib-line bib-field">  title     = {Micro-Dynamic Diffusion: Learning 4D Micro-Expression Dynamics via One-Step Conditional Denoising},</span>
+<span class="bib-line bib-field">  author    = {Sun, Jialiang and Wei, Jinsheng and Chen, Haoyu and Li, Yante and Wei, Mengting and Lu, Guanming and Zhao, Guoying},</span>
+<span class="bib-line bib-field">  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},</span>
+<span class="bib-line bib-field">  year      = {2027}</span>
+<span class="bib-line">}</span></pre>
       </div>
     </div>
   </div>
