@@ -214,7 +214,8 @@ nav.tray.scrolled {
 }
 .hero > .wrap { position: relative; z-index: 1; }
 
-.venue-badge {
+.keyword-badge {
+  max-width: 100%;
   display: inline-flex; align-items: center; gap: 9px;
   padding: 6px 15px 6px 11px; border-radius: 999px;
   background: rgba(255,255,255,.8);
@@ -223,7 +224,8 @@ nav.tray.scrolled {
   font-size: 13.5px; letter-spacing: .06em; text-transform: uppercase;
   color: var(--ink-2); font-weight: 700;
 }
-.venue-badge .pip {
+.keyword-badge .pip {
+  flex-shrink: 0;
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--mint-500);
   box-shadow: 0 0 0 4px rgba(46,196,188,.16);
@@ -234,12 +236,12 @@ nav.tray.scrolled {
   50%     { box-shadow: 0 0 0 8px rgba(46,196,188,.06); }
 }
 
-.hero-head { max-width: 940px; }
+
 
 h1.title {
   font-family: "Benguiat Condensed", Georgia, "Times New Roman", serif;
   font-weight: 700;
-  font-size: clamp(38px, 6.2vw, 76px);
+  font-size: clamp(40px, 6.2vw, 40px);
   line-height: 1.02;
   letter-spacing: .012em;
   margin: 26px 0 0;
@@ -267,7 +269,7 @@ h1.title .l2 {
 .author-sep { color: var(--line); margin: 0 .35em; }
 
 .affils {
-  margin-top: 10px; font-size: 14.5px; color: var(--muted); line-height: 1.85;
+  margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.85;
 }
 .affils sup { color: var(--mint-700); font-weight: 700; }
 
@@ -284,6 +286,7 @@ h1.title .l2 {
 }
 .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #d6d6cd; }
 .btn svg { width: 16px; height: 16px; }
+.btn[aria-disabled="true"] { cursor: default; }
 .btn.primary {
   border-color: transparent; color: #04302e;
   background: linear-gradient(135deg, var(--mint-300) 0%, var(--mint-500) 62%, #23a9a2 100%);
@@ -357,12 +360,13 @@ section:last-of-type { padding-bottom: 20px; }
   padding-top: 4px;
 }
 h2.sec-title {
+  font-family: "Benguiat Condensed", Georgia, serif;
   font-size: clamp(27px, 3.6vw, 40px);
   letter-spacing: -.02em;
   color: var(--ink);
 }
 .sec-sub {
-  margin-top: 14px; max-width: 72ch; color: var(--ink-2); font-size: 17.5px;
+  margin-top: 14px; width: auto; color: var(--ink-2); font-size: 17.5px;
 }
 .rule { height: 1px; background: linear-gradient(90deg, var(--line), transparent); margin: 22px 0 0; }
 
@@ -376,10 +380,30 @@ h2.sec-title {
 /* ============================================================
    ABSTRACT
    ============================================================ */
-.abstract-card {
+.abstract-wrapper { margin-top: 34px; }
+.abstract-figure {
+  float: left;
+  width: 44%;
+  max-width: 440px;
+  margin: 0 32px 18px 0;
+}
+.abstract-figure .frame {
   position: relative;
-  margin-top: 34px;
-  padding: 40px 44px;
+  border-radius: 10px; overflow: hidden; background: #fff;
+  border: 1px solid var(--line-soft);
+}
+.abstract-figure img { width: 100%; cursor: zoom-in; transition: transform .6s var(--ease); }
+.abstract-figure:hover img { transform: scale(1.008); }
+.abstract-figure .cap {
+  font-size: 13.5px; line-height: 1.6; color: var(--muted);
+  margin-top: 12px; padding: 0 4px 2px;
+}
+.abstract-figure .cap .fno { color: var(--ink); font-weight: 700; margin-right: 6px; }
+
+.abstract-card {
+  display: flow-root;
+  position: relative;
+  padding: 32px 36px;
   background: var(--card);
   border: 1px solid var(--line);
   border-left: 4px solid var(--mint-500);
@@ -396,10 +420,23 @@ h2.sec-title {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(120% 100% at 100% 0%, rgba(46,196,188,.05), transparent 55%);
 }
+.abstract-copy {
+  margin: 0;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+}
 .abstract-card strong { color: var(--ink); font-weight: 700; }
 .abstract-card .hl { background: linear-gradient(180deg, transparent 62%, var(--mint-100) 62%); }
 
-@media (max-width: 760px) { .abstract-card { padding: 28px 24px; font-size: 16.6px; } }
+@media (max-width: 1000px) {
+  .abstract-card { padding: 28px 24px; font-size: 16.6px; }
+  .abstract-figure { margin-right: 24px; }
+}
+@media (max-width: 680px) {
+  .abstract-card { padding: 24px 20px; }
+  .abstract-figure { float: none; width: 100%; margin: 0 auto 24px; }
+}
 
 /* ============================================================
    CONTRIBUTIONS
@@ -430,9 +467,9 @@ h2.sec-title {
 .contrib:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: #dcdcd3; }
 .contrib:hover::before { opacity: 1; }
 .contrib .cnum {
-  font-family: "Benguiat Condensed", Georgia, serif;
-  font-size: 13px; letter-spacing: .18em; color: var(--c, var(--mint-700));
-  font-weight: 700;
+  font-family: inherit;
+  font-size: 12.2px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--c, var(--mint-700)); font-weight: 700;
 }
 .contrib h3 { margin-top: 10px; font-size: 19.5px; letter-spacing: -.01em; }
 .contrib p { margin: 10px 0 0; font-size: 16px; color: var(--ink-2); line-height: 1.7; }
@@ -629,19 +666,20 @@ thead th {
   color: var(--muted); font-weight: 700;
   padding: 9px 8px;
   border-bottom: 1px solid var(--line);
-  text-align: right;
+  text-align: center;
   white-space: nowrap;
 }
-thead th:first-child, thead th:nth-child(2) { text-align: left; }
+thead th.text { text-align: left; }
 thead tr.grp th { text-align: center; border-bottom: 0; padding-bottom: 2px; color: var(--ink-2); }
 tbody td {
   padding: 8px 8px;
   border-bottom: 1px solid var(--line-soft);
-  text-align: right;
+  text-align: center;
   color: var(--ink-2);
   white-space: nowrap;
 }
-tbody td:first-child, tbody td:nth-child(2) { text-align: left; }
+/* Explicit text columns keep alignment stable across rowspan groups. */
+tbody td.text, tbody td.grp, tbody td.ym { text-align: left; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr { transition: background .2s; }
 tbody tr:hover { background: #fafcfa; }
@@ -667,58 +705,57 @@ td.ym { color: var(--muted); font-size: 13.4px; }
    FOOTER
    ============================================================ */
 footer {
-  margin-top: 100px;
+  margin-top: 80px;
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, #fbfbf9, #f6f7f4);
-  padding: 56px 0 46px;
+  background: linear-gradient(180deg, var(--bg), var(--mint-50));
+  padding: 64px 0 72px;
 }
-.foot-grid {
-  display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start;
-}
-.foot-title {
-  font-family: "Benguiat Condensed", Georgia, serif;
-  font-size: 24px; font-weight: 700; letter-spacing: .02em;
-}
-.foot-sub { margin-top: 10px; font-size: 15px; color: var(--muted); max-width: 52ch; line-height: 1.7; }
-
+.citation-panel { max-width: 1040px; margin-inline: auto; }
 .bib {
-  position: relative;
-  margin-top: 22px;
-  background: #14171a;
-  border-radius: var(--r-sm);
-  padding: 18px 18px 16px;
-  overflow: hidden;
-  border: 1px solid #24282c;
+  padding: 28px 32px 30px;
+  background: linear-gradient(135deg, var(--card) 55%, #f4fbf8);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+}
+.bib:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: #c5e5df;
+}
+.bib-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-bottom: 18px; margin-bottom: 22px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.bib-title {
+  font-family: "Benguiat Condensed", Georgia, serif;
+  font-size: 32px; color: var(--ink);
 }
 .bib pre {
   margin: 0; font-family: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
-  font-size: 12.6px; line-height: 1.72; color: #cfd6d4;
-  white-space: pre-wrap; word-break: break-word;
+  font-size: 14px; line-height: 1.8; color: var(--ink-2);
+  white-space: pre-wrap; overflow-wrap: anywhere;
 }
-.bib pre .k { color: #86e7e1; }
-.bib pre .s { color: #b6dc8a; }
+.bib pre .k { color: var(--mint-700); font-weight: 700; }
 .copy-btn {
-  position: absolute; top: 10px; right: 10px;
-  font: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  padding: 5px 11px; border-radius: 6px;
-  color: #cfd6d4; background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.12);
-  cursor: pointer; transition: background .2s, color .2s;
+  flex-shrink: 0;
+  font: inherit; font-size: 13px; font-weight: 700;
+  padding: 7px 15px; border-radius: 999px;
+  color: var(--mint-700); background: var(--mint-50);
+  border: 1px solid var(--mint-100);
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
 }
-.copy-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+.copy-btn:hover { background: var(--mint-100); transform: translateY(-1px); }
+.copy-btn:focus-visible { outline: 2px solid var(--mint-700); outline-offset: 3px; }
 .copy-btn.done { color: #0b332f; background: var(--mint-300); border-color: transparent; }
-
-.foot-meta { font-size: 13.6px; color: var(--muted); line-height: 1.9; }
-.foot-meta a { border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s; }
-.foot-meta a:hover { color: var(--mint-700); border-color: var(--mint-300); }
-.foot-bottom {
-  margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line-soft);
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  font-size: 13.2px; color: var(--muted);
-}
-
-@media (max-width: 860px) {
-  .foot-grid { grid-template-columns: 1fr; gap: 26px; }
+@media (max-width: 680px) {
+  footer { padding: 40px 0 48px; }
+  .bib { padding: 22px 20px 24px; }
+  .bib-title { font-size: 28px; }
+  .bib pre { font-size: 12.6px; line-height: 1.75; }
 }
 
 /* ============================================================
@@ -762,13 +799,12 @@ html.js .reveal.in { opacity: 1; transform: none; }
 <header class="hero" id="top">
   <div class="wrap">
     <div class="reveal in">
-      <span class="venue-badge"><span class="pip"></span>AAAI 2027</span>
+      <span class="keyword-badge"><span class="pip" aria-hidden="true"></span><span>4D Micro-Expression · Diffusion Models · Dynamic Modeling</span></span>
     </div>
 
     <div class="hero-head reveal d1">
       <h1 class="title">
-        Micro&#8209;Dynamic Diffusion
-        <span class="l2">Learning 4D Micro-Expression Dynamics via One-Step Conditional Denoising</span>
+        Micro&#8209;Dynamic Diffusion: Learning 4D Micro-Expression Dynamics via One-Step Conditional Denoising
       </h1>
 
       <p class="authors">
@@ -785,7 +821,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <sup>1</sup>Jiangsu Key Laboratory of Intelligent Information Processing and Communication Technology,
         Nanjing University of Posts and Telecommunications, Nanjing, China<br />
         <sup>2</sup>Center for Machine Vision and Signal Analysis, University of Oulu, Finland
-        &nbsp;·&nbsp; <sup>3</sup>ELLIS Institute, Finland<br />
+        &nbsp;·&nbsp; <sup>3</sup>ELLIS Institute Finland<br />
         <sup>4</sup>Agricultural Information Institute, Chinese Academy of Agricultural Sciences, Beijing, China
         &nbsp;·&nbsp; <sup>5</sup>Zhongyuan Research Center, CAAS, Xinxiang, China
       </p>
@@ -799,44 +835,13 @@ html.js .reveal.in { opacity: 1; transform: none; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           BibTeX
         </a>
-        <a class="btn" href="#results">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          Results
+        <!-- Code repository: fill in data-repository-url="" to enable the link automatically. -->
+        <a class="btn" id="codeLink" data-repository-url="" role="link" tabindex="0" aria-disabled="true" title="Code will be available soon!" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.118-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.045.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.656 1.652.244 2.873.12 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.595 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          Code
         </a>
       </div>
 
-      <div class="metrics reveal d2">
-        <div>
-          <div class="k n1">49.33<em>%</em></div>
-          <div class="l">4DME Macro-F1</div>
-        </div>
-        <div>
-          <div class="k n2">57.41<em>%</em></div>
-          <div class="l">4DME Accuracy</div>
-        </div>
-        <div>
-          <div class="k n3">1<em> step</em></div>
-          <div class="l">Inference Denoising</div>
-        </div>
-        <div>
-          <div class="k n4">248.92<em>ms</em></div>
-          <div class="l">Per-Sample Latency</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- COVER FIGURE -->
-    <div class="cover reveal d2" id="cover">
-      <div class="frame">
-        <img src="assets/fig1-performance-efficiency.jpg" alt="Performance and efficiency comparison on the 4DME dataset" data-zoom />
-      </div>
-      <div class="cap">
-        <span class="fno">Figure 1.</span>
-        Performance and efficiency comparison on the 4DME dataset. MdDiff achieves the best F1 score with
-        inference efficiency close to non-DDPM methods and reduces latency compared to DDPM-style baselines.
-        MdDiff achieves a favorable trade-off between performance and efficiency.
-      </div>
-    </div>
   </div>
 </header>
 
@@ -853,24 +858,38 @@ html.js .reveal.in { opacity: 1; transform: none; }
       </div>
     </div>
 
-    <div class="abstract-card reveal d1">
-      The core challenge of 4D micro-expression recognition (4DMER) lies in modeling extremely subtle and brief
-      facial dynamics. Conventional discriminative methods often lack explicit modeling of micro-expression (ME)
-      intensity evolution and primarily rely on coarse-grained category supervision for dynamic learning. This
-      creates a <span class="hl">semantic gap</span>, as emotion labels provide limited guidance for fine-grained facial muscle
-      movements. Moreover, noise in 3D observations further hinders the modeling of subtle dynamics. To address
-      these issues, conditional Denoising Diffusion Probabilistic Models (DDPMs) provide a new perspective, as their
-      conditional denoising mechanism offers dense learning constraints and their corruption-reconstruction
-      paradigm can improve robustness to noise. Different from existing sample-generation-oriented DDPMs, we
-      demonstrate that the reverse diffusion process can be transformed from target-guided sample synthesis into
-      <strong>intensity-guided micro-dynamic modeling</strong> by replacing externally specified conditions with internal ME
-      intensity transition features. Based on this insight, we propose <strong>Micro-Dynamic Diffusion (MdDiff)</strong>, which
-      exploits the progressive multi-scale corruption of DDPMs to provide dense feature-level constraints and
-      explicitly model subtle facial deformations during low-to-high intensity transitions, producing micro-dynamic
-      representations with enhanced discriminability. Benefiting from the DDPM noise formulation, MdDiff exhibits
-      improved robustness toward noisy inputs. Meanwhile, it maintains DDPM training but achieves efficient inference
-      through <strong>one reverse denoising step</strong>. Extensive experiments demonstrate that MdDiff effectively captures
-      subtle facial deformations and achieves competitive results.
+    <div class="abstract-wrapper abstract-card reveal d1">
+      <figure class="abstract-figure">
+        <div class="frame">
+          <img src="assets/fig1-performance-efficiency.jpg" alt="Performance and efficiency comparison on the 4DME dataset" data-zoom />
+        </div>
+        <figcaption class="cap">
+          <span class="fno">Figure 1.</span>
+          <b>Performance and efficiency comparison on the 4DME dataset.</b>
+          MdDiff achieves the best F1 score with inference efficiency close to non-DDPM methods and reduces latency compared to DDPM-style baselines.
+          MdDiff achieves a favorable trade-off between performance and efficiency.
+        </figcaption>
+      </figure>
+
+      <p class="abstract-copy">
+        The core challenge of 4D micro-expression recognition (4DMER) lies in modeling extremely subtle and brief
+        facial dynamics. Conventional discriminative methods often lack explicit modeling of micro-expression (ME)
+        intensity evolution and primarily rely on coarse-grained category supervision for dynamic learning. This
+        creates a semantic gap, as emotion labels provide limited guidance for fine-grained facial muscle
+        movements. Moreover, noise in 3D observations further hinders the modeling of subtle dynamics. To address
+        these issues, conditional Denoising Diffusion Probabilistic Models (DDPMs) provide a new perspective, as their
+        conditional denoising mechanism offers dense learning constraints and their corruption-reconstruction
+        paradigm can improve robustness to noise. Different from existing sample-generation-oriented DDPMs, we
+        demonstrate that the reverse diffusion process can be transformed from target-guided sample synthesis into
+        intensity-guided micro-dynamic modeling by replacing externally specified conditions with internal ME
+        intensity transition features. Based on this insight, we propose Micro-Dynamic Diffusion (MdDiff), which
+        exploits the progressive multi-scale corruption of DDPMs to provide dense feature-level constraints and
+        explicitly model subtle facial deformations during low-to-high intensity transitions, producing micro-dynamic
+        representations with enhanced discriminability. Benefiting from the DDPM noise formulation, MdDiff exhibits
+        improved robustness toward noisy inputs. Meanwhile, it maintains DDPM training but achieves efficient inference
+        through one reverse denoising step. Extensive experiments demonstrate that MdDiff effectively captures
+        subtle facial deformations and achieves competitive results.
+      </p>
     </div>
   </div>
 </section>
@@ -943,7 +962,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
       <span class="sec-accent a-peach"></span>
       <div class="sec-head">
         <span class="sec-num">03</span>
-        <h2 class="sec-title">Why Existing Frameworks Fall Short of 4D MER</h2>
+        <h2 class="sec-title">Motivation: Why Existing Frameworks Fall Short of 4D MER</h2>
       </div>
       <p class="sec-sub">
         Micro-expressions are brief and involuntary facial expressions with extremely low intensity. Existing
@@ -957,7 +976,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <span class="tag"><span class="sq"></span>Supervision</span>
         <h3>A semantic gap from discrete labels</h3>
         <p>
-          Such discrete labels only provide high-level semantic categories and lack explicit information about
+          Discrete labels only provide high-level semantic categories and lack explicit information about
           fine-grained facial muscle movements, resulting in a supervision semantic gap. Moreover, the adaptive
           learning process may bias the network toward static appearance rather than dynamics, making the modeling
           of temporal evolution implicit and insufficiently supervised.
@@ -1024,40 +1043,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
         conventional paradigm.
       </figcaption>
     </figure>
-
-    <div class="method-lead reveal">
-      <div class="prose">
-        <p>
-          The onset-to-apex and offset-to-apex transitions are modeled as complementary streams to mitigate the bias
-          of a single transition pathway. Guided by this idea, we propose Micro-Dynamic Diffusion (MdDiff), which
-          consists of three key components: a <b>Geometry-Aware Facial Point Embedding</b> (GAFPE) module, a
-          <b>State Transition Conditioning Network</b> (STCN), and a <b>Transition-Aware Denoising Network</b> (TADN).
-        </p>
-        <p>
-          During training, MdDiff follows the standard DDPM strategy by randomly sampling a timestep <i>t</i> at each
-          iteration, applying multi-scale noise perturbations to the apex representation. The training objective
-          consists of a discriminative loss and two reconstructive losses. The former promotes discriminative
-          representations for MER, while the latter provides dense supervision for dynamic modeling.
-        </p>
-        <p>
-          At inference, MdDiff performs inference by fixing the timestep to <i>t</i>. The apex representation is
-          deterministically perturbed with a fixed noise sample and then reconstructed in one step. This selects an
-          effective operating point in the learned noise-representation space while preserving the
-          training-consistent architecture.
-        </p>
-      </div>
-
-      <aside class="formula-card">
-        <div class="ft">Formulation</div>
-        <div class="fx">Z<sub>ap</sub><sup>t</sup> = √ᾱ<sub>t</sub> · Z<sub>ap</sub><sup>0</sup> + √(1 − ᾱ<sub>t</sub>) · ε</div>
-        <div class="fx">Ẑ<sub>ap</sub><sup>0</sup> = TADN(Z<sub>ap</sub><sup>t</sup>, t, C)</div>
-        <div class="fx">ℒ = (1 − λ) ℒ<sub>dis</sub> + λ² (ℒ<sub>on</sub> + ℒ<sub>off</sub>)</div>
-        <div class="note">
-          The reverse process is reparameterized to directly predict the clean apex representation, keeping the
-          training consistent with DDPM theory. Weight λ = 0.2.
-        </div>
-      </aside>
-    </div>
 
     <!-- FIG 3 : FRAMEWORK -->
     <figure class="fig reveal">
@@ -1139,26 +1124,27 @@ html.js .reveal.in { opacity: 1; transform: none; }
           <table>
             <caption>Table 1</caption>
             <thead>
-              <tr><th>Type</th><th>Method</th><th colspan="2" style="text-align:center">4DME</th><th colspan="2" style="text-align:center">CoMA</th></tr>
+              <tr><th class="text">Type</th><th class="text">Method</th><th colspan="2" style="text-align:center">4DME</th><th colspan="2" style="text-align:center">CoMA</th></tr>
               <tr><th></th><th></th><th>F1 ↑</th><th>Acc ↑</th><th>F1 ↑</th><th>Acc ↑</th></tr>
             </thead>
             <tbody>
-              <tr><td class="grp" rowspan="4">N-DDPM</td><td>GAFPE + LSTM</td><td>39.52</td><td>46.76</td><td>43.12</td><td>41.67</td></tr>
-              <tr><td>GAFPE + TCN</td><td>38.15</td><td>44.91</td><td>40.55</td><td>43.75</td></tr>
-              <tr><td>GAFPE + TF</td><td>41.28</td><td>43.52</td><td>42.06</td><td>40.28</td></tr>
-              <tr><td>MdDiff (Det.)</td><td>43.12</td><td>50.93</td><td>45.24</td><td>45.83</td></tr>
+              <tr><td class="grp" rowspan="4">N-DDPM</td><td class="text">GAFPE + LSTM</td><td>39.52</td><td>46.76</td><td>43.12</td><td>41.67</td></tr>
+              <tr><td class="text">GAFPE + TCN</td><td>38.15</td><td>44.91</td><td>40.55</td><td>43.75</td></tr>
+              <tr><td class="text">GAFPE + TF</td><td>41.28</td><td>43.52</td><td>42.06</td><td>40.28</td></tr>
+              <tr><td class="text">MdDiff (Det.)</td><td>43.12</td><td>50.93</td><td>45.24</td><td>45.83</td></tr>
 
-              <tr><td class="grp" rowspan="6">DDPM</td><td>MdDiff (DDIM-5)</td><td>45.10</td><td>53.24</td><td>47.85</td><td>48.61</td></tr>
-              <tr><td>MdDiff (DDIM-10)</td><td>46.20</td><td>54.63</td><td>45.68</td><td>46.53</td></tr>
-              <tr><td>MdDiff (DDIM-20)</td><td>48.52</td><td>56.02</td><td>47.33</td><td>47.22</td></tr>
-              <tr><td>MdDiff (DDIM-50)</td><td>48.15</td><td>56.48</td><td>46.85</td><td>47.92</td></tr>
-              <tr><td>MdDiff (DDPM)</td><td>44.80</td><td>52.78</td><td>46.12</td><td>46.53</td></tr>
-              <tr class="ours"><td>MdDiff (Ours)</td><td>49.33</td><td>57.41</td><td>48.27</td><td>49.31</td></tr>
+              <tr><td class="grp" rowspan="6">DDPM</td><td class="text">MdDiff (DDIM-5)</td><td>45.10</td><td>53.24</td><td>47.85</td><td>48.61</td></tr>
+              <tr><td class="text">MdDiff (DDIM-10)</td><td>46.20</td><td>54.63</td><td>45.68</td><td>46.53</td></tr>
+              <tr><td class="text">MdDiff (DDIM-20)</td><td>48.52</td><td>56.02</td><td>47.33</td><td>47.22</td></tr>
+              <tr><td class="text">MdDiff (DDIM-50)</td><td>48.15</td><td>56.48</td><td>46.85</td><td>47.92</td></tr>
+              <tr><td class="text">MdDiff (DDPM)</td><td>44.80</td><td>52.78</td><td>46.12</td><td>46.53</td></tr>
+              <tr class="ours"><td class="text">MdDiff (Ours)</td><td>49.33</td><td>57.41</td><td>48.27</td><td>49.31</td></tr>
             </tbody>
           </table>
         </div>
         <p class="table-note">
-          <b>Table 1.</b> Effectiveness of diffusion-based dynamic modeling. Comparison with conventional temporal
+          <b>Table 1. Effectiveness of diffusion-based dynamic modeling. </b>
+          Comparison with conventional temporal
           modeling methods, a deterministic MdDiff baseline, and conventional iterative-denoising-based MdDiff
           variants.
         </p>
@@ -1169,26 +1155,26 @@ html.js .reveal.in { opacity: 1; transform: none; }
           <table>
             <caption>Table 2</caption>
             <thead>
-              <tr><th>Type</th><th>Year</th><th>Method</th><th colspan="2" style="text-align:center">4DME</th><th colspan="2" style="text-align:center">CoMA</th></tr>
+              <tr><th class="text">Type</th><th class="text">Year</th><th class="text">Method</th><th colspan="2" style="text-align:center">4DME</th><th colspan="2" style="text-align:center">CoMA</th></tr>
               <tr><th></th><th></th><th></th><th>F1 ↑</th><th>Acc ↑</th><th>F1 ↑</th><th>Acc ↑</th></tr>
             </thead>
             <tbody>
-              <tr><td class="grp" rowspan="6">PC</td><td class="ym">2017</td><td>PointNet</td><td>31.27</td><td>39.35</td><td>34.45</td><td>36.11</td></tr>
-              <tr><td class="ym">2019</td><td>DGCNN</td><td>37.31</td><td>46.76</td><td>46.15</td><td>47.22</td></tr>
-              <tr><td class="ym">2021</td><td>PSTNet</td><td>29.67</td><td>45.37</td><td>43.57</td><td>45.14</td></tr>
-              <tr><td class="ym">2021</td><td>GDANet</td><td>28.51</td><td>34.26</td><td>31.88</td><td>34.03</td></tr>
-              <tr><td class="ym">2021</td><td>PCT</td><td>35.51</td><td>40.28</td><td>41.55</td><td>43.06</td></tr>
-              <tr><td class="ym">2024</td><td>PTv3</td><td>40.95</td><td>52.78</td><td>35.96</td><td>38.89</td></tr>
+              <tr><td class="grp" rowspan="6">PC</td><td class="ym">2017</td><td class="text">PointNet</td><td>31.27</td><td>39.35</td><td>34.45</td><td>36.11</td></tr>
+              <tr><td class="ym">2019</td><td class="text">DGCNN</td><td>37.31</td><td>46.76</td><td>46.15</td><td>47.22</td></tr>
+              <tr><td class="ym">2021</td><td class="text">PSTNet</td><td>29.67</td><td>45.37</td><td>43.57</td><td>45.14</td></tr>
+              <tr><td class="ym">2021</td><td class="text">GDANet</td><td>28.51</td><td>34.26</td><td>31.88</td><td>34.03</td></tr>
+              <tr><td class="ym">2021</td><td class="text">PCT</td><td>35.51</td><td>40.28</td><td>41.55</td><td>43.06</td></tr>
+              <tr><td class="ym">2024</td><td class="text">PTv3</td><td>40.95</td><td>52.78</td><td>35.96</td><td>38.89</td></tr>
 
-              <tr><td class="grp" rowspan="3">ME</td><td class="ym">2025</td><td>MiHF-Tr</td><td>32.02</td><td>42.59</td><td>39.24</td><td>40.97</td></tr>
-              <tr><td class="ym">2025</td><td>DITRTr</td><td>32.87</td><td>34.72</td><td>44.82</td><td>45.83</td></tr>
-              <tr class="ours"><td class="ym">2026</td><td>MdDiff (Ours)</td><td>49.33</td><td>57.41</td><td>48.27</td><td>49.31</td></tr>
+              <tr><td class="grp" rowspan="3">ME</td><td class="ym">2025</td><td class="text">MiHF-Tr</td><td>32.02</td><td>42.59</td><td>39.24</td><td>40.97</td></tr>
+              <tr><td class="ym">2025</td><td class="text">DITRTr</td><td>32.87</td><td>34.72</td><td>44.82</td><td>45.83</td></tr>
+              <tr class="ours"><td class="ym">2026</td><td class="text">MdDiff (Ours)</td><td>49.33</td><td>57.41</td><td>48.27</td><td>49.31</td></tr>
             </tbody>
           </table>
         </div>
         <p class="table-note">
-          <b>Table 2.</b> Comparison with existing methods on the 4DME and the CoMA datasets. PC denotes
-          representative point cloud modeling methods, and ME refers to ME-specific methods.
+          <b>Table 2.Comparison with existing methods on the 4DME and the CoMA datasets.</b>
+          PC denotes representative point cloud modeling methods, and ME refers to ME-specific methods.
         </p>
       </div>
     </div>
@@ -1224,112 +1210,51 @@ html.js .reveal.in { opacity: 1; transform: none; }
         noise is considered.
       </figcaption>
     </figure>
-
-    <!-- TABLE 3 + TABLE 4 -->
-    <div class="table-row">
-      <div class="table-card reveal">
-        <div class="table-scroll">
-          <table>
-            <caption>Table 3</caption>
-            <thead>
-              <tr><th>LGS</th><th>GAFPE</th><th>STCN</th><th colspan="2" style="text-align:center">4DME</th><th colspan="2" style="text-align:center">CoMA</th></tr>
-              <tr><th></th><th></th><th></th><th>F1 ↑</th><th>Acc ↑</th><th>F1 ↑</th><th>Acc ↑</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><span class="dash">–</span></td><td><span class="dash">–</span></td><td><span class="dash">–</span></td><td>40.36</td><td>50.93</td><td>40.58</td><td>42.36</td></tr>
-              <tr><td><span class="chk">✓</span></td><td><span class="dash">–</span></td><td><span class="dash">–</span></td><td>41.02</td><td>51.39</td><td>41.17</td><td>43.06</td></tr>
-              <tr><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td><td><span class="dash">–</span></td><td>44.50</td><td>53.24</td><td>43.12</td><td>43.75</td></tr>
-              <tr class="ours"><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td><td>49.33</td><td>57.41</td><td>48.27</td><td>49.31</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">
-          <b>Table 3.</b> Ablation study on the main components of MdDiff. GAFPE is replaced by a PointNet backbone,
-          while removing STCN results in unconditional reconstruction.
-        </p>
-      </div>
-
-      <div class="table-card reveal d1">
-        <div class="table-scroll">
-          <table>
-            <caption>Table 4</caption>
-            <thead>
-              <tr><th>Method</th><th># Params (M)</th><th>FPS</th><th>Infer (ms)</th><th>Mem (GB)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>PCT</td><td>4.96</td><td>1.96</td><td>509.60</td><td>1.15</td></tr>
-              <tr><td>PTv3</td><td>40.12</td><td>4.46</td><td>224.07</td><td>3.94</td></tr>
-              <tr><td>DITRTr</td><td>12.93</td><td>102.45</td><td>9.76</td><td>0.19</td></tr>
-              <tr><td>GAFPE+TF</td><td>10.75</td><td>4.68</td><td>213.66</td><td>1.84</td></tr>
-              <tr><td>MdDiff (DDIM-20)</td><td>12.84</td><td>2.22</td><td>449.69</td><td>1.91</td></tr>
-              <tr><td>MdDiff (DDIM-50)</td><td>12.84</td><td>1.31</td><td>763.31</td><td>1.90</td></tr>
-              <tr><td>MdDiff (DDPM)</td><td>12.84</td><td>0.09</td><td>10743.51</td><td>1.91</td></tr>
-              <tr class="ours"><td>MdDiff (Ours)</td><td>12.84</td><td>4.02</td><td>248.92</td><td>1.85</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">
-          <b>Table 4.</b> Complexity comparison of methods and baselines on the 4DME dataset under identical
-          experimental settings.
-        </p>
-      </div>
-    </div>
   </div>
 </section>
 
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer id="cite">
+<footer id="cite" aria-labelledby="bibHeading">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="reveal">
-        <div class="foot-title">Micro-Dynamic Diffusion</div>
-        <p class="foot-sub">
-          Learning 4D Micro-Expression Dynamics via One-Step Conditional Denoising.
-          AAAI Conference on Artificial Intelligence, 2027.
-        </p>
-
-        <div class="bib">
-          <button class="copy-btn" id="copyBib">Copy</button>
+    <div class="citation-panel reveal">
+      <div class="bib">
+        <div class="bib-header">
+          <h2 class="bib-title" id="bibHeading">BibTex</h2>
+          <button class="copy-btn" id="copyBib" type="button" aria-label="Copy BibTeX citation" aria-live="polite">Copy</button>
+        </div>
 <pre id="bibText"><span class="k">@inproceedings</span>{sun2027microdynamic,
-  title     = {Micro-Dynamic Diffusion: Learning 4D Micro-Expression
-               Dynamics via One-Step Conditional Denoising},
-  author    = {Sun, Jialiang and Wei, Jinsheng and Chen, Haoyu and
-               Li, Yante and Wei, Mengting and Lu, Guanming and
-               Zhao, Guoying},
+  title     = {Micro-Dynamic Diffusion: Learning 4D Micro-Expression Dynamics via One-Step Conditional Denoising},
+  author    = {Sun, Jialiang and Wei, Jinsheng and Chen, Haoyu and Li, Yante and Wei, Mengting and Lu, Guanming and Zhao, Guoying},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }</pre>
-        </div>
       </div>
-
-      <div class="reveal d1">
-        <div class="foot-meta">
-          <b style="color:var(--ink)">Acknowledgments.</b><br />
-          This work was supported by the Research Council of Finland (former Academy of Finland) Academy Professor
-          project EmotionAI (grants 336116, 359894), Research Fellow project (371019), HPC project FaceCanvas
-          (grant number 364905), InfoTech, the University of Oulu &amp; Research Council of Finland Profi 7
-          (grant 352788), and EU HORIZON-MSCA-SE-2022 project ACMod (grant 101130271).
-          <br /><br />
-          <span style="color:var(--ink); font-weight:700">Contact</span><br />
-          1024010316@njupt.edu.cn &nbsp;·&nbsp; weijs@njupt.edu.cn &nbsp;·&nbsp; lugm@njupt.edu.cn
-        </div>
-      </div>
-    </div>
-
-    <div class="foot-bottom">
-      <span>© 2027 The Authors. Published by AAAI. All rights reserved.</span>
-      <span>Built with GitHub Pages · Figures © the authors</span>
     </div>
   </div>
 </footer>
 
+@inproceedings{sun2027microdynamic,
+  title     = {Micro-Dynamic Diffusion: Learning 4D Micro-Expression Dynamics via One-Step Conditional Denoising},
+  author    = {Sun, Jialiang and Wei, Jinsheng and Chen, Haoyu and Li, Yante and Wei, Mengting and Lu, Guanming and Zhao, Guoying},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
 <!-- lightbox -->
 <div class="lb" id="lb"><img alt="Enlarged figure" id="lbImg" /></div>
 
 <script>
 document.documentElement.classList.add('js');
+/* ---------- code repository link ---------- */
+const codeLink = document.getElementById('codeLink');
+const repositoryUrl = codeLink.dataset.repositoryUrl.trim();
+if (repositoryUrl) {
+  codeLink.href = repositoryUrl;
+  codeLink.removeAttribute('aria-disabled');
+  codeLink.removeAttribute('title');
+}
+
 /* ---------- reading progress ---------- */
 const bar = document.getElementById('progress');
 const tray = document.getElementById('tray');
@@ -1381,7 +1306,8 @@ document.addEventListener('keydown', e => {
 /* ---------- copy bibtex ---------- */
 const btn = document.getElementById('copyBib');
 btn.addEventListener('click', async () => {
-  const txt = document.getElementById('bibText').innerText;
+  // Preserve source line breaks and indentation, independent of visual wrapping.
+  const txt = document.getElementById('bibText').textContent.trim();
   try {
     await navigator.clipboard.writeText(txt);
     btn.textContent = 'Copied';
@@ -1397,4 +1323,3 @@ onScroll();
 </script>
 </body>
 </html>
-
